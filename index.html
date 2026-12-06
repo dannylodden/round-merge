@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Round Merge" />
+    <meta name="theme-color" content="#14111d" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+    <title>Round Merge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Philosopher:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/round-merge/assets/index-CJmogoHc.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-CiD0ltzt.css">
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fff6cf" />
+          <stop offset="50%" stop-color="#ffd166" />
+          <stop offset="100%" stop-color="#b8771e" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <canvas id="bokeh-canvas" class="bokeh-canvas" aria-hidden="true"></canvas>
+    <div id="app">
+      <!-- Top HUD -->
+      <header class="hud">
+        <div class="hud-stats">
+          <div class="stat-pill">
+            <span class="stat-label">SCORE</span>
+            <span id="ui-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">BEST</span>
+            <span id="ui-best" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">COINS</span>
+            <span id="ui-coins" class="stat-value coins-val">250</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-swap" class="next-box next-swap-btn" title="Нажми, чтобы поменять текущий и следующий шар">
+            <span class="stat-label">NEXT <span id="swap-badge" class="swap-badge">⇄</span></span>
+            <canvas id="next-preview" width="40" height="40"></canvas>
+          </button>
+          <button id="btn-quests" class="icon-btn quests-btn" aria-label="Задания" title="Задания забега">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-4-4 1.4-1.4 2.6 2.6 6.6-6.6L18 9l-8 8z"/>
+            </svg>
+            <span id="quests-dot" class="quests-dot">3</span>
+          </button>
+          <button id="btn-collection" class="icon-btn" aria-label="Коллекция" title="Карточки героинь">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/>
+            </svg>
+          </button>
+          <button id="btn-skins" class="icon-btn" aria-label="Скины" title="Свои картинки">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a9 9 0 0 0 0 18 1.5 1.5 0 0 0 1.5-1.5c0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-1a1.5 1.5 0 0 1 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+            </svg>
+          </button>
+          <button id="btn-sound" class="icon-btn" aria-label="Звук" title="Звук">
+            <svg class="hud-ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/>
+            </svg>
+            <svg class="hud-ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+            </svg>
+          </button>
+          <button id="btn-qr" class="icon-btn" aria-label="QR и установка" title="QR-код и установка на экран">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-5 0h3v3h-3v-3zm3 3h3v3h-3v-3zm-3 3h3v2h-3v-2zm5 0h3v2h-3v-2zm0-3h2v2h-2v-2z"/>
+            </svg>
+          </button>
+          <button id="btn-restart" class="icon-btn" aria-label="Заново" title="Заново">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Evolution Strip -->
+      <div id="evolution-strip" class="evolution-strip" aria-label="Цепочка эволюции"></div>
+
+      <!-- Fever Charge Bar -->
+      <div id="fever-bar-wrap" class="fever-bar-wrap" aria-label="Шкала Fever">
+        <div id="fever-bar-fill" class="fever-bar-fill"></div>
+        <span id="fever-bar-label" class="fever-bar-label">FEVER</span>
+      </div>
+
+      <!-- Playfield -->
+      <main id="stage-wrap" class="stage-wrap">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Tool mode banner -->
+        <div id="tool-banner" class="tool-banner hidden">
+          <span id="tool-banner-text">Выбери шар</span>
+          <button id="btn-tool-cancel" class="small-btn">Отмена</button>
+        </div>
+
+        <!-- Combo pill -->
+        <div id="combo-badge" class="combo-badge is-hidden">COMBO x1.0</div>
+
+        <!-- Golden ball ready pill -->
+        <div id="sling-badge" class="sling-badge is-hidden">✦ ЗОЛОТОЙ ШАР • Слияние даст +2 тира!</div>
+
+        <!-- Card unlock toast -->
+        <div id="unlock-toast" class="unlock-toast hidden"></div>
+
+        <!-- Danger countdown badge -->
+        <div id="danger-badge" class="danger-badge is-hidden">
+          ПЕРЕПОЛНЕНИЕ: <span id="danger-timer">2.5</span>с
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameover-overlay" class="overlay hidden">
+          <div class="modal">
+            <h2>Раунд завершён</h2>
+            <div class="modal-stats">
+              <div><span>Счёт</span><strong id="final-score">0</strong></div>
+              <div><span>Рекорд</span><strong id="final-best">0</strong></div>
+              <div><span>Ходов</span><strong id="final-steps">0</strong></div>
+            </div>
+            <p id="gameover-nearmiss" class="gameover-nearmiss hidden"></p>
+            <button id="btn-second-chance" class="ad-btn hidden">
+              🎬 Второй шанс (-1 ход)
+            </button>
+            <button id="btn-share-score" class="ad-btn">📤 Поделиться рекордом</button>
+            <button id="btn-play-again" class="primary-btn">Играть снова</button>
+          </div>
+        </div>
+
+        <!-- Victory / Max Tier Pop Overlay -->
+        <div id="victory-overlay" class="overlay victory-overlay hidden">
+          <canvas id="fireworks-canvas" class="fireworks-canvas"></canvas>
+          <div class="modal victory-modal">
+            <h2 class="victory-title">УМ-НИ-ЦА!</h2>
+            <div class="victory-photo-wrap">
+              <img src="./assets/cards/tier-11-card.webp" alt="УМ-НИ-ЦА!" class="victory-photo" />
+            </div>
+            <button id="btn-victory-share" class="ad-btn">📤 Поделиться победой</button>
+            <button id="btn-victory-continue" class="primary-btn">Продолжить игру</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Booster Bar -->
+      <footer class="booster-bar">
+        <button id="btn-boost-upgrade" class="booster-btn">
+          <span class="b-title">
+            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 6h-4v8h-4V9H6l6-6zm-7 16h14v2H5v-2z"/></svg>
+            +1 тир
+          </span>
+          <span id="cost-upgrade" class="b-cost"><i class="coin-dot"></i>50</span>
+        </button>
+        <button id="btn-boost-remove" class="booster-btn">
+          <span class="b-title">
+            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9z"/></svg>
+            Удалить
+          </span>
+          <span id="cost-remove" class="b-cost"><i class="coin-dot"></i>40</span>
+        </button>
+        <button id="btn-boost-shake" class="booster-btn">
+          <span class="b-title">
+            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l3-3 3 3-3 3-3-3zm10 0l3-3 3 3-3 3-3-3zM9 15l3-3 3 3-3 3-3-3zM3 19h18v2H3v-2z"/></svg>
+            Встряска
+          </span>
+          <span id="cost-shake" class="b-cost"><i class="coin-dot"></i>35</span>
+        </button>
+        <button id="btn-boost-removelow" class="booster-btn booster-ad">
+          <span class="b-title">
+            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 5.3L20 9l-5.8 1.7L12 16l-2.2-5.3L4 9l5.8-1.7L12 2zm7 12l1.1 2.6L23 18l-2.9 1.4L19 22l-1.1-2.6L15 18l2.9-1.4L19 14z"/></svg>
+            Убрать ≤3
+          </span>
+          <span id="cost-removelow" class="b-cost">
+            <svg class="b-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 4v6l5-3-5-3z"/></svg>
+            Ad
+          </span>
+        </button>
+      </footer>
+
+      <!-- Card Unlock / Full-Size Card Reveal Modal -->
+      <div id="card-reveal-modal" class="overlay card-reveal-overlay hidden">
+        <div id="card-reveal-box" class="modal card-reveal-modal">
+          <div id="card-reveal-badge" class="card-reveal-badge">✦ НОВАЯ КАРТОЧКА ОТКРЫТА! ✦</div>
+          <div id="card-reveal-frame" class="card-reveal-frame">
+            <img id="card-reveal-img" src="" alt="" class="card-reveal-img" />
+          </div>
+          <h3 id="card-reveal-name" class="card-reveal-name"></h3>
+          <div id="card-reveal-sub" class="card-reveal-sub"></div>
+          <button id="btn-card-reveal-close" class="primary-btn">Забрать в коллекцию</button>
+        </div>
+      </div>
+
+      <!-- Quests Modal -->
+      <div id="quests-modal" class="overlay hidden">
+        <div class="modal quests-modal">
+          <div class="lab-header">
+            <strong>Задания забега</strong>
+            <div class="lab-actions">
+              <button id="btn-quests-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <p class="quests-sub">Выполняй задания во время игры и получай монеты на бустеры!</p>
+          <div id="quests-list" class="quests-list"></div>
+        </div>
+      </div>
+
+      <!-- Heroine Collection Modal -->
+      <div id="collection-modal" class="overlay hidden">
+        <div class="modal collection-modal">
+          <div class="lab-header">
+            <strong>Коллекция героинь (<span id="collection-count">1</span>/11)</strong>
+            <div class="lab-actions">
+              <button id="btn-collection-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div id="collection-grid" class="collection-grid"></div>
+        </div>
+      </div>
+
+      <!-- Skins / Custom Images Modal -->
+      <div id="skins-modal" class="overlay hidden">
+        <div class="modal skins-modal">
+          <div class="lab-header">
+            <strong>Стиль и картинки (Тиры 1–11)</strong>
+            <div class="lab-actions">
+              <button id="btn-skins-reset-all" class="small-btn">Сбросить свои</button>
+              <button id="btn-skins-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div id="pack-switcher" class="pack-switcher"></div>
+          <div id="skins-grid" class="skins-grid"></div>
+        </div>
+      </div>
+
+      <!-- QR Share & Install App Modal -->
+      <div id="qr-modal" class="overlay hidden">
+        <div class="modal qr-modal">
+          <div class="lab-header">
+            <strong>Поделиться / На экран</strong>
+            <div class="lab-actions">
+              <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn" title="Переключить режим показа и релизной прогрессии">🎭 Показ</button>
+              <button id="btn-open-lab" class="small-btn" title="Настройки физики">⚙️ Lab</button>
+              <button id="btn-qr-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <p class="qr-subtitle">Наведи камеру телефона, чтобы открыть игру мгновенно:</p>
+          <div class="qr-box">
+            <canvas id="qr-canvas" width="220" height="220"></canvas>
+          </div>
+          <div id="qr-url-label" class="qr-url-label"></div>
+          <div class="qr-btn-row">
+            <button id="btn-share-link" class="primary-btn">Поделиться ссылкой</button>
+            <button id="btn-install-pwa" class="ad-btn">📲 Добавить на главный экран</button>
+          </div>
+          <p id="ios-install-hint" class="ios-install-hint hidden">
+            На iPhone в Safari нажми <b>«Поделиться»</b> (значок со стрелкой внизу) → <b>«На экран Домой»</b> — игра откроется на весь экран как приложение и будет работать даже в самолёте без сети.
+          </p>
+        </div>
+      </div>
+
+      <!-- Physics Lab Drawer -->
+      <aside id="physics-lab" class="lab-drawer hidden">
+        <div class="lab-header">
+          <strong>Physics Lab (Live Tuning)</strong>
+          <div class="lab-actions">
+            <button id="btn-mode-toggle" class="small-btn mode-pill-btn">🎭 Режим: Показ</button>
+            <button id="btn-add-coins" class="small-btn">+100 🪙</button>
+            <button id="btn-lab-reset" class="small-btn">Сброс</button>
+            <button id="btn-lab-close" class="small-btn">✕</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <label>
+            <span>Гравитация <b id="val-gravity">30</b></span>
+            <input id="inp-gravity" type="range" min="10" max="50" step="1" value="30" />
+          </label>
+          <label>
+            <span>Трение (Friction) <b id="val-friction">0.12</b></span>
+            <input id="inp-friction" type="range" min="0.0" max="0.6" step="0.02" value="0.12" />
+          </label>
+          <label>
+            <span>Отскок (Bounce) <b id="val-restitution">0.28</b></span>
+            <input id="inp-restitution" type="range" min="0.0" max="0.6" step="0.02" value="0.28" />
+          </label>
+          <label>
+            <span>Хитбокс (% от круга) <b id="val-collider">98.5%</b></span>
+            <input id="inp-collider" type="range" min="0.90" max="1.05" step="0.005" value="0.985" />
+          </label>
+          <label>
+            <span>Рост мёрджа (мс) <b id="val-mergems">90</b></span>
+            <input id="inp-mergems" type="range" min="0" max="250" step="10" value="90" />
+          </label>
+          <label>
+            <span>Импульс мёрджа <b id="val-impulse">1.8</b></span>
+            <input id="inp-impulse" type="range" min="0" max="4.0" step="0.2" value="1.8" />
+          </label>
+        </div>
+      </aside>
+    </div>
+
+  </body>
+</html>
