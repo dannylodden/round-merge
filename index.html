@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
     <title>Round Merge</title>
-    <script type="module" crossorigin src="/round-merge/assets/index-FsUGSesN.js"></script>
-    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-BkmO3SRk.css">
+    <script type="module" crossorigin src="/round-merge/assets/index-MLmu54H_.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-CjedWSqQ.css">
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -143,27 +143,28 @@
 
         <!-- Game Over Overlay -->
         <div id="gameover-overlay" class="overlay hidden">
-          <div class="modal">
+          <div class="modal gameover-modal">
             <h2>Раунд завершён</h2>
-            <div class="modal-stats">
-              <div><span>Счёт</span><strong id="final-score">0</strong></div>
+            <div class="modal-stats gameover-stats">
+              <div class="stat-hero"><span>Счёт</span><strong id="final-score">0</strong></div>
               <div><span>Рекорд</span><strong id="final-best">0</strong></div>
-              <div><span>Ходов</span><strong id="final-steps">0</strong></div>
+              <div id="gameover-piggy" class="stat-coins">
+                <span>Забег</span>
+                <strong><b id="gameover-run-coins">+0</b><i class="coin-dot"></i></strong>
+              </div>
+              <span id="final-steps" class="hidden">0</span>
             </div>
             <p id="gameover-nearmiss" class="gameover-nearmiss hidden"></p>
             <div id="gameover-chapter-progress" class="gameover-chapter-progress"></div>
-            <div id="gameover-piggy" class="gameover-piggy hidden">
-              <span>Заработано за забег:</span>
-              <b id="gameover-run-coins">+0</b>
-              <i class="coin-dot"></i>
+            <div id="gameover-bonus-row" class="gameover-bonus-row hidden">
+              <button id="btn-double-coins" class="ad-btn gameover-bonus-btn hidden">✨ ×2 (+0)</button>
+              <button id="btn-second-chance" class="ad-btn gameover-bonus-btn hidden">✨ 2-й шанс</button>
             </div>
-            <button id="btn-double-coins" class="ad-btn hidden">🎬 Забрать ×2 (+0)</button>
-            <button id="btn-second-chance" class="ad-btn hidden">
-              🎬 Второй шанс (-1 ход)
-            </button>
-            <button id="btn-share-score" class="secondary-btn">📤 Поделиться рекордом</button>
-            <button id="btn-play-again" class="primary-btn">Играть снова</button>
-            <button id="btn-gameover-home" class="small-btn gameover-home-btn">🏠 На главную</button>
+            <button id="btn-play-again" class="primary-btn gameover-play-btn">Играть снова</button>
+            <div class="gameover-footer-row">
+              <button id="btn-gameover-home" class="secondary-btn gameover-sec-btn">🏠 Главная</button>
+              <button id="btn-share-score" class="secondary-btn gameover-sec-btn">📤 Поделиться</button>
+            </div>
           </div>
         </div>
 
@@ -171,10 +172,10 @@
         <div id="victory-overlay" class="overlay victory-overlay hidden">
           <canvas id="fireworks-canvas" class="fireworks-canvas"></canvas>
           <div class="modal victory-modal">
-            <div class="victory-kicker">✦ ТИР 11 ОТКРЫТ ✦</div>
+            <div class="victory-kicker">✦ ТИР 12 ОТКРЫТ ✦</div>
             <h2 class="victory-title">ЛЕГЕНДА!</h2>
             <div class="victory-photo-wrap">
-              <img id="victory-photo" src="./assets/packs/crystals/cards/tier-11.webp" alt="ЛЕГЕНДА! Тир 11" class="victory-photo" />
+              <img id="victory-photo" src="./assets/packs/crystals/cards/tier-12.webp" alt="ЛЕГЕНДА! Тир 12" class="victory-photo" />
             </div>
             <button id="btn-victory-share" class="secondary-btn">📤 Поделиться победой</button>
             <button id="btn-victory-continue" class="primary-btn">Продолжить игру</button>
@@ -219,14 +220,38 @@
 
       <!-- Card Unlock / Full-Size Card Reveal Modal -->
       <div id="card-reveal-modal" class="overlay card-reveal-overlay hidden">
-        <div id="card-reveal-box" class="modal card-reveal-modal">
-          <div id="card-reveal-badge" class="card-reveal-badge">✦ НОВАЯ КАРТОЧКА ОТКРЫТА! ✦</div>
-          <div id="card-reveal-frame" class="card-reveal-frame">
-            <img id="card-reveal-img" src="" alt="" class="card-reveal-img" />
+        <div id="card-reveal-box" class="card-reveal-stage">
+          <div class="card-reveal-aura" aria-hidden="true"></div>
+          <div class="card-reveal-rays" aria-hidden="true"></div>
+          <div id="card-reveal-burst" class="card-reveal-burst" aria-hidden="true"></div>
+
+          <div id="card-reveal-badge" class="card-reveal-badge">✦ НОВАЯ КАРТОЧКА! ✦</div>
+
+          <div id="card-reveal-frame" class="card-reveal-scene">
+            <div id="card-reveal-flipper" class="card-reveal-flipper">
+              <div class="card-face card-face-back">
+                <img id="card-reveal-back-img" src="" alt="Рубашка карточки" class="card-back-img" />
+                <div class="card-back-sheen" aria-hidden="true"></div>
+              </div>
+              <div class="card-face card-face-front">
+                <div class="card-front-art-wrap">
+                  <img id="card-reveal-img" src="" alt="" class="card-reveal-img" />
+                  <div class="card-front-holo" aria-hidden="true"></div>
+                </div>
+                <img src="./assets/home/ui-card-frame-prismatic.webp" alt="" class="card-front-frame" aria-hidden="true" />
+                <span id="card-reveal-medallion" class="card-front-medallion"></span>
+              </div>
+            </div>
           </div>
-          <h3 id="card-reveal-name" class="card-reveal-name"></h3>
-          <div id="card-reveal-sub" class="card-reveal-sub"></div>
-          <button id="btn-card-reveal-close" class="primary-btn">Забрать в коллекцию</button>
+
+          <div id="card-reveal-tap-hint" class="card-reveal-tap-hint">✦ Нажми, чтобы открыть ✦</div>
+
+          <div id="card-reveal-meta" class="card-reveal-meta">
+            <h3 id="card-reveal-name" class="card-reveal-name"></h3>
+            <div id="card-reveal-sub" class="card-reveal-sub"></div>
+          </div>
+
+          <button id="btn-card-reveal-close" class="primary-btn card-reveal-cta">Забрать в коллекцию</button>
         </div>
       </div>
 
@@ -341,7 +366,7 @@
           </div>
 
           <div class="home-cta-wrap">
-            <button id="btn-home-play" class="primary-btn home-play-btn"><svg class="play-tri" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 1.8L13.6 8 3.2 14.2z"/></svg><span>ИГРАТЬ</span></button>
+            <button id="btn-home-play" class="primary-btn home-play-btn"><span>ИГРАТЬ</span></button>
             <button id="btn-home-newrun" class="small-btn home-newrun-btn hidden">↻ Начать заново</button>
             <button id="btn-home-try-world" class="ad-btn home-try-btn hidden" type="button"></button>
           </div>
@@ -364,7 +389,7 @@
             <button id="btn-home-collection" class="home-nav-card" type="button">
               <img class="home-nav-img" src="./assets/home/ico-cards.webp?v=2" alt="" />
               <strong>Карты</strong>
-              <small id="home-nav-coll-sub">1/66</small>
+              <small id="home-nav-coll-sub">1/72</small>
             </button>
             <button id="btn-home-daily" class="home-nav-card" type="button">
               <i id="dot-home-daily" class="nav-dot hidden"></i>
@@ -380,7 +405,7 @@
       <div id="collection-modal" class="overlay hidden">
         <div class="modal collection-modal">
           <div class="lab-header">
-            <strong><span id="collection-title">Коллекция</span> (<span id="collection-count">1</span>/11) • <span id="collection-total-count">6/66</span></strong>
+            <strong><span id="collection-title">Коллекция</span> (<span id="collection-count">1</span>/12) • <span id="collection-total-count">6/72</span></strong>
             <div class="lab-actions">
               <button id="btn-collection-close" class="small-btn">✕</button>
             </div>
@@ -447,9 +472,9 @@
           </div>
           <div id="combo-legend" class="combo-legend">
             <div class="prog-section-title">Как играть и комбо</div>
-            <div class="combo-legend-row"><b>Комбо 3+</b><span>Золотой шар (слияние <b>+2 тира</b>, два золотых = <b>+3</b>)</span></div>
-            <div class="combo-legend-row"><b>Комбо 4+</b><span>Взрыв случайного мелкого шара снизу</span></div>
-            <div class="combo-legend-row"><b>Комбо 5+</b><span>Радужный Джокер (сливается с любым шаром)</span></div>
+            <div class="combo-legend-row"><b>Комбо 4+</b><span>Золотой шар (слияние <b>+2 тира</b>, два золотых = <b>+3</b>)</span></div>
+            <div class="combo-legend-row"><b>Комбо 5+</b><span>Взрыв случайного мелкого шара снизу</span></div>
+            <div class="combo-legend-row"><b>Комбо 6+</b><span>Радужный Джокер (сливается с любым шаром)</span></div>
             <div class="combo-legend-row"><b>NEXT ⇄</b><span>Обмен текущего и следующего шара</span></div>
           </div>
           <div class="settings-actions">
@@ -462,7 +487,7 @@
             <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn">🎭 Показ</button>
             <button id="btn-open-lab" class="small-btn">⚙️ Physics Lab</button>
           </div>
-          <div id="settings-version" class="settings-version">Round Merge v0.8.9</div>
+          <div id="settings-version" class="settings-version">Round Merge v0.9.0</div>
         </div>
       </div>
 
