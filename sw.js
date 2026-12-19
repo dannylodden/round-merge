@@ -1,4 +1,4 @@
-const CACHE_NAME = 'round-merge-v0.8.9-arch34';
+const CACHE_NAME = 'round-merge-v0.8.9-arch4-clean';
 
 const PRECACHE_URLS = [
   './',
@@ -6,7 +6,6 @@ const PRECACHE_URLS = [
   './manifest.webmanifest',
   './fonts/rubik-cyrillic.woff2',
   './fonts/rubik-latin.woff2',
-  './assets/home/arch-header-v3.webp',
   './assets/home/arch-header-v4.webp',
   './assets/home/ui-crest-wing-l.webp',
   './assets/home/ui-crest-wing-r.webp',
