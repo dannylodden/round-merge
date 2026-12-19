@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Round Merge" />
+    <meta name="theme-color" content="#14111d" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+    <title>Round Merge</title>
+    <script type="module" crossorigin src="/round-merge/assets/index-DmZuwDH4.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-CYHUqfto.css">
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fff6cf" />
+          <stop offset="50%" stop-color="#ffd166" />
+          <stop offset="100%" stop-color="#b8771e" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <canvas id="bokeh-canvas" class="bokeh-canvas" aria-hidden="true"></canvas>
+    <div id="app">
+      <!-- Top HUD -->
+      <header class="hud">
+        <div class="hud-stats">
+          <div class="stat-pill">
+            <span class="stat-label">SCORE</span>
+            <span id="ui-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">BEST</span>
+            <span id="ui-best" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">COINS</span>
+            <span id="ui-coins" class="stat-value coins-val">100</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-swap" class="next-box next-swap-btn" title="Нажми, чтобы поменять текущий и следующий шар">
+            <span class="stat-label">NEXT <span id="swap-badge" class="swap-badge">⇄</span></span>
+            <canvas id="next-preview" width="40" height="40"></canvas>
+          </button>
+          <button id="btn-home" class="icon-btn" aria-label="На главную" title="На главную">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+          </button>
+          <button id="btn-worlds" class="icon-btn worlds-btn" aria-label="Миры и режимы" title="Миры, арены и Забег дня">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.94 6.06-2.12 5.76-5.76 2.12 2.12-5.76 5.76-2.12zM12 10.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/>
+            </svg>
+            <span id="worlds-dot" class="worlds-dot hidden"></span>
+          </button>
+          <button id="btn-collection" class="icon-btn" aria-label="Коллекция" title="Коллекция карточек">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M4 5.5C4 4.12 5.12 3 6.5 3h7C14.88 3 16 4.12 16 5.5V6h-2v-.5c0-.28-.22-.5-.5-.5h-7c-.28 0-.5.22-.5.5v10c0 .28.22.5.5.5H7v2h-.5C5.12 18 4 16.88 4 15.5v-10zM8 8.5C8 7.12 9.12 6 10.5 6h7C18.88 6 20 7.12 20 8.5v10c0 1.38-1.12 2.5-2.5 2.5h-7C9.12 21 8 19.88 8 18.5v-10zm6 1.3L11.2 13.5 14 17.2l2.8-3.7L14 9.8z"/>
+            </svg>
+          </button>
+          <button id="btn-sound" class="icon-btn" aria-label="Звук" title="Звук">
+            <svg class="hud-ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/>
+            </svg>
+            <svg class="hud-ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+            </svg>
+          </button>
+          <button id="btn-restart" class="icon-btn" aria-label="Заново" title="Заново">
+            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Evolution Strip -->
+      <div id="evolution-strip" class="evolution-strip" aria-label="Цепочка эволюции"></div>
+
+      <!-- Interactive Live Goal Tracker -->
+      <button id="goal-tracker-btn" class="goal-tracker-btn" type="button" title="Открыть цели и прогресс">
+        <span id="goal-tracker-tag" class="goal-tracker-tag">Глава I</span>
+        <span id="goal-tracker-text" class="goal-tracker-text">Собери Тир 6 • 1/6</span>
+        <span id="goal-tracker-cta" class="goal-tracker-cta">Цели ›<i id="goal-tracker-dot" class="goal-tracker-dot hidden"></i></span>
+        <span class="goal-tracker-bar"><i id="goal-tracker-fill" style="width: 16%"></i></span>
+      </button>
+
+      <!-- Playfield -->
+      <main id="stage-wrap" class="stage-wrap">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- First-Drop FTUE Gesture Hint -->
+        <div id="ftue-hint" class="ftue-hint hidden">
+          <div class="ftue-track">
+            <span class="ftue-dot"></span>
+          </div>
+          <div class="ftue-text">Веди пальцем и отпускай — соединяй одинаковые шары</div>
+        </div>
+
+        <!-- Tool mode banner -->
+        <div id="tool-banner" class="tool-banner hidden">
+          <span id="tool-banner-text">Выбери шар</span>
+          <button id="btn-tool-cancel" class="small-btn">Отмена</button>
+        </div>
+
+        <!-- Combo pill -->
+        <div id="combo-badge" class="combo-badge is-hidden">COMBO x1.0</div>
+        <div id="rival-pill" class="rival-pill hidden"></div>
+
+        <!-- Golden ball ready pill -->
+        <div id="sling-badge" class="sling-badge is-hidden">✦ ЗОЛОТОЙ ШАР • +2 тира (два золотых = +3)!</div>
+
+        <!-- Card unlock toast -->
+        <div id="unlock-toast" class="unlock-toast hidden"></div>
+
+        <!-- Danger countdown badge -->
+        <div id="danger-badge" class="danger-badge is-hidden">
+          ПЕРЕПОЛНЕНИЕ: <span id="danger-timer">2.5</span>с
+        </div>
+
+        <!-- 5s Revive Pop-up (Top-Jar Clear) -->
+        <div id="revive-overlay" class="overlay hidden">
+          <div class="modal revive-modal">
+            <h2>Спасти раунд?</h2>
+            <p class="revive-sub">Уберёт 4 верхних шара и даст второй шанс!</p>
+            <div class="revive-timer-bar"><i id="revive-bar-fill"></i></div>
+            <div id="revive-timer-text" class="revive-timer-text">5</div>
+            <button id="btn-revive-ad" class="ad-btn">🎬 Спасти (Ad)</button>
+            <button id="btn-revive-coins" class="primary-btn">Спасти • <span id="revive-coin-cost">100</span> <i class="coin-dot"></i></button>
+            <button id="btn-revive-skip" class="small-btn">Нет, завершить</button>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameover-overlay" class="overlay hidden">
+          <div class="modal">
+            <h2>Раунд завершён</h2>
+            <div class="modal-stats">
+              <div><span>Счёт</span><strong id="final-score">0</strong></div>
+              <div><span>Рекорд</span><strong id="final-best">0</strong></div>
+              <div><span>Ходов</span><strong id="final-steps">0</strong></div>
+            </div>
+            <p id="gameover-nearmiss" class="gameover-nearmiss hidden"></p>
+            <div id="gameover-chapter-progress" class="gameover-chapter-progress"></div>
+            <div id="gameover-piggy" class="gameover-piggy hidden">
+              <span>Заработано за забег:</span>
+              <b id="gameover-run-coins">+0</b>
+              <i class="coin-dot"></i>
+            </div>
+            <button id="btn-double-coins" class="ad-btn hidden">🎬 Забрать ×2 (+0)</button>
+            <button id="btn-second-chance" class="ad-btn hidden">
+              🎬 Второй шанс (-1 ход)
+            </button>
+            <button id="btn-share-score" class="secondary-btn">📤 Поделиться рекордом</button>
+            <button id="btn-play-again" class="primary-btn">Играть снова</button>
+            <button id="btn-gameover-home" class="small-btn gameover-home-btn">🏠 На главную</button>
+          </div>
+        </div>
+
+        <!-- Victory / Max Tier Pop Overlay -->
+        <div id="victory-overlay" class="overlay victory-overlay hidden">
+          <canvas id="fireworks-canvas" class="fireworks-canvas"></canvas>
+          <div class="modal victory-modal">
+            <div class="victory-kicker">✦ ТИР 11 ОТКРЫТ ✦</div>
+            <h2 class="victory-title">ЛЕГЕНДА!</h2>
+            <div class="victory-photo-wrap">
+              <img id="victory-photo" src="./assets/packs/crystals/cards/tier-11.webp" alt="ЛЕГЕНДА! Тир 11" class="victory-photo" />
+            </div>
+            <button id="btn-victory-share" class="secondary-btn">📤 Поделиться победой</button>
+            <button id="btn-victory-continue" class="primary-btn">Продолжить игру</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Booster Bar -->
+      <footer class="booster-bar">
+        <button id="btn-boost-upgrade" class="booster-btn">
+          <span class="b-title">
+            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 6h-4v8h-4V9H6l6-6zm-7 16h14v2H5v-2z"/></svg>
+            +1 тир
+          </span>
+          <span id="cost-upgrade" class="b-cost"><i class="coin-dot"></i>60</span>
+        </button>
+        <button id="btn-boost-remove" class="booster-btn">
+          <span class="b-title">
+            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9z"/></svg>
+            Удалить
+          </span>
+          <span id="cost-remove" class="b-cost"><i class="coin-dot"></i>50</span>
+        </button>
+        <button id="btn-boost-shake" class="booster-btn">
+          <span class="b-title">
+            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l3-3 3 3-3 3-3-3zm10 0l3-3 3 3-3 3-3-3zM9 15l3-3 3 3-3 3-3-3zM3 19h18v2H3v-2z"/></svg>
+            Встряска
+          </span>
+          <span id="cost-shake" class="b-cost"><i class="coin-dot"></i>30</span>
+        </button>
+        <button id="btn-boost-removelow" class="booster-btn booster-ad">
+          <span class="b-title">
+            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v7a7 7 0 0 0 14 0V4h-4v7a3 3 0 0 1-6 0V4H5zm0-2h4v2H5V2zm10 0h4v2h-4V2z"/></svg>
+            Магнит
+          </span>
+          <span id="cost-removelow" class="b-cost">
+            <svg class="b-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 4v6l5-3-5-3z"/></svg>
+            Ad
+          </span>
+        </button>
+      </footer>
+
+      <!-- Card Unlock / Full-Size Card Reveal Modal -->
+      <div id="card-reveal-modal" class="overlay card-reveal-overlay hidden">
+        <div id="card-reveal-box" class="modal card-reveal-modal">
+          <div id="card-reveal-badge" class="card-reveal-badge">✦ НОВАЯ КАРТОЧКА ОТКРЫТА! ✦</div>
+          <div id="card-reveal-frame" class="card-reveal-frame">
+            <img id="card-reveal-img" src="" alt="" class="card-reveal-img" />
+          </div>
+          <h3 id="card-reveal-name" class="card-reveal-name"></h3>
+          <div id="card-reveal-sub" class="card-reveal-sub"></div>
+          <button id="btn-card-reveal-close" class="primary-btn">Забрать в коллекцию</button>
+        </div>
+      </div>
+
+      <!-- Unified Progress & Quests Modal -->
+      <div id="quests-modal" class="overlay hidden">
+        <div class="modal quests-modal">
+          <div class="lab-header">
+            <strong>Цели и прогресс</strong>
+            <div class="lab-actions">
+              <button id="btn-open-help" class="small-btn" title="Правила и комбо">?</button>
+              <button id="btn-quests-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div class="prog-scroll">
+            <div class="prog-section">
+              <div class="prog-section-title">Цель текущей главы</div>
+              <div id="prog-chapter-section"></div>
+            </div>
+            <div class="prog-section">
+              <div class="prog-section-title">Задания этого забега</div>
+              <div id="quests-list" class="quests-list"></div>
+            </div>
+            <div class="prog-section">
+              <div class="prog-section-title">Ближайшие открытия</div>
+              <div id="upcoming-unlocks-list" class="upcoming-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Hub Screen -->
+      <section id="home-screen" class="home-screen">
+        <div class="home-fx-layer" aria-hidden="true">
+          <canvas id="home-fx-canvas" class="home-fx-canvas"></canvas>
+          <span class="home-lantern-glow home-lantern-l"></span>
+          <span class="home-lantern-glow home-lantern-r"></span>
+          <span class="home-glint home-glint-1"></span>
+          <span class="home-glint home-glint-2"></span>
+          <span class="home-glint home-glint-3"></span>
+          <span class="home-glint home-glint-4"></span>
+          <span class="home-glint home-glint-5"></span>
+        </div>
+        <div class="home-inner">
+          <div class="home-top-bar">
+            <div class="home-stats">
+              <button id="btn-home-leaderboard" class="home-pill home-pill-btn" type="button" title="Открыть ТОП-10">
+                <img class="home-stat-ico-img" src="./assets/home/ico-top-trophy.webp" alt="" />
+                <strong id="home-best">0</strong>
+              </button>
+              <div class="home-pill">
+                <img class="home-stat-ico-img" src="./assets/home/ico-top-coin.webp" alt="" />
+                <strong id="home-coins" class="home-coins-val">100</strong>
+              </div>
+            </div>
+            <div class="home-top-actions">
+              <button id="btn-home-rewards" class="icon-btn" aria-label="Награды дня" title="7-дневный календарь наград">
+                <img class="home-top-ico-img" src="./assets/home/ico-top-gift.webp" alt="" />
+                <i id="dot-home-rewards" class="nav-dot hidden"></i>
+              </button>
+              <button id="btn-skins" class="icon-btn" aria-label="Скины" title="Свои картинки и стили">
+                <img class="home-top-ico-img" src="./assets/home/ico-top-palette.webp" alt="" />
+              </button>
+              <button id="btn-home-sound" class="icon-btn" aria-label="Звук" title="Звук">
+                <img class="home-top-ico-img ico-sound-on" src="./assets/home/ico-top-sound.webp" alt="" />
+                <svg class="hud-ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+              </button>
+              <button id="btn-home-menu" class="icon-btn" aria-label="Настройки" title="Настройки">
+                <img class="home-top-ico-img" src="./assets/home/ico-top-gear.webp" alt="" />
+              </button>
+            </div>
+          </div>
+
+          <div class="home-brand">
+            <img id="home-arch-header" class="home-arch-header" src="./assets/home/arch-header-v4.webp" alt="ROUND MERGE" title="Нажми, чтобы переключить вариант свода (3 / 4)" />
+          </div>
+
+          <div id="home-world-card" class="home-world-card">
+            <div class="home-crest-wrap">
+              <button id="btn-home-world-prev" class="home-crest-arrow home-crest-arrow-l" type="button" aria-label="Предыдущая глава">
+                <img src="./assets/home/btn-arrow-l.webp" alt="" />
+              </button>
+              <button id="btn-home-world-next" class="home-crest-arrow home-crest-arrow-r" type="button" aria-label="Следующая глава">
+                <img src="./assets/home/btn-arrow-r.webp" alt="" />
+              </button>
+              <img class="home-wing-img home-wing-l" src="./assets/home/ui-crest-wing-l.webp" alt="" />
+              <img class="home-wing-img home-wing-r" src="./assets/home/ui-crest-wing-r.webp" alt="" />
+              <img id="home-world-ico" class="home-world-ico" src="./assets/packs/crystals/icons/tier-1.webp" alt="" />
+              <div class="home-ribbon-group">
+                <img class="home-ribbon-img" src="./assets/home/ui-crest-ribbon.webp" alt="" />
+                <svg class="home-chapter-ribbon-svg" viewBox="0 0 274 177" aria-hidden="true">
+                  <defs>
+                    <path id="crest-ribbon-arc-top" d="M 60 141.5 Q 137 136.5 214 141.5" />
+                    <path id="crest-ribbon-arc-sub" d="M 60 154.5 Q 137 149.5 214 154.5" />
+                  </defs>
+                  <text class="home-chapter-ribbon-kicker" text-anchor="middle">
+                    <textPath id="home-world-num" href="#crest-ribbon-arc-top" startOffset="50%">ГЛАВА I</textPath>
+                  </text>
+                  <text class="home-chapter-ribbon-text" text-anchor="middle">
+                    <textPath id="home-world-title" href="#crest-ribbon-arc-sub" startOffset="50%">Хрустальный Зал</textPath>
+                  </text>
+                </svg>
+              </div>
+            </div>
+            <div class="hidden" aria-hidden="true">
+              <div id="home-world-dots"></div>
+              <span id="home-world-arena"></span>
+              <span id="home-world-reward"></span>
+              <span id="home-world-next-cta"></span>
+            </div>
+          </div>
+
+          <div class="home-cta-wrap">
+            <button id="btn-home-play" class="primary-btn home-play-btn"><svg class="play-tri" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 1.8L13.6 8 3.2 14.2z"/></svg><span>ИГРАТЬ</span></button>
+            <button id="btn-home-newrun" class="small-btn home-newrun-btn hidden">↻ Начать заново</button>
+            <button id="btn-home-try-world" class="ad-btn home-try-btn hidden" type="button"></button>
+          </div>
+
+          <div id="home-world-goals" class="home-world-goals" title="Открыть цели главы"></div>
+
+          <div class="home-nav-grid">
+            <button id="btn-home-worlds" class="home-nav-card" type="button">
+              <i id="dot-home-worlds" class="nav-dot hidden"></i>
+              <img class="home-nav-img" src="./assets/home/ico-worlds.webp?v=2" alt="" />
+              <strong>Миры</strong>
+              <small id="home-nav-worlds-sub">1/6</small>
+            </button>
+            <button id="btn-home-quests" class="home-nav-card" type="button">
+              <i id="dot-home-quests" class="nav-dot hidden"></i>
+              <img class="home-nav-img" src="./assets/home/ico-goals.webp?v=2" alt="" />
+              <strong>Цели</strong>
+              <small id="home-nav-quests-sub">0/3</small>
+            </button>
+            <button id="btn-home-collection" class="home-nav-card" type="button">
+              <img class="home-nav-img" src="./assets/home/ico-cards.webp?v=2" alt="" />
+              <strong>Карты</strong>
+              <small id="home-nav-coll-sub">1/66</small>
+            </button>
+            <button id="btn-home-daily" class="home-nav-card" type="button">
+              <i id="dot-home-daily" class="nav-dot hidden"></i>
+              <img class="home-nav-img" src="./assets/home/ico-daily.webp?v=2" alt="" />
+              <strong>Дейли</strong>
+              <small id="home-nav-daily-sub">Готов!</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Heroine Collection Modal -->
+      <div id="collection-modal" class="overlay hidden">
+        <div class="modal collection-modal">
+          <div class="lab-header">
+            <strong><span id="collection-title">Коллекция</span> (<span id="collection-count">1</span>/11) • <span id="collection-total-count">6/66</span></strong>
+            <div class="lab-actions">
+              <button id="btn-collection-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div id="collection-pack-tabs" class="collection-pack-tabs"></div>
+          <div id="collection-grid" class="collection-grid"></div>
+        </div>
+      </div>
+
+      <!-- Worlds, Arenas & Daily Challenge Modal -->
+      <div id="worlds-modal" class="overlay hidden">
+        <div class="modal worlds-modal">
+          <div class="lab-header">
+            <strong>Миры и режимы</strong>
+            <div class="lab-actions">
+              <button id="btn-worlds-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div class="worlds-tabs">
+            <button id="tab-worlds-chapters" class="worlds-tab-btn active" data-tab="chapters">Миры</button>
+            <button id="tab-worlds-arenas" class="worlds-tab-btn" data-tab="arenas">Арены</button>
+            <button id="tab-worlds-daily" class="worlds-tab-btn" data-tab="daily">Дейли</button>
+          </div>
+          <div id="worlds-tab-body" class="worlds-tab-body"></div>
+        </div>
+      </div>
+
+      <!-- Skins / Custom Images Modal -->
+      <div id="skins-modal" class="overlay hidden">
+        <div class="modal skins-modal">
+          <div class="lab-header">
+            <strong>Стиль и картинки (Тиры 1–11)</strong>
+            <div class="lab-actions">
+              <button id="btn-skins-reset-all" class="small-btn">Сбросить свои</button>
+              <button id="btn-skins-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div class="skins-active-row">
+            <span>Текущий мир: <b id="skins-active-pack-name">Кристаллы</b></span>
+            <button id="btn-skins-goto-worlds" class="small-btn">Сменить мир →</button>
+          </div>
+          <div id="skins-grid" class="skins-grid"></div>
+        </div>
+      </div>
+
+      <!-- Settings & Help Modal -->
+      <div id="settings-modal" class="overlay hidden">
+        <div class="modal settings-modal">
+          <div class="lab-header">
+            <strong>Настройки и помощь</strong>
+            <div class="lab-actions">
+              <button id="btn-settings-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div class="settings-toggles">
+            <label class="settings-toggle-row">
+              <span>🔊 Звуковые эффекты</span>
+              <input id="chk-sound" type="checkbox" checked />
+            </label>
+            <label class="settings-toggle-row">
+              <span>📳 Тактильный отклик (вибро)</span>
+              <input id="chk-haptics" type="checkbox" checked />
+            </label>
+          </div>
+          <div id="combo-legend" class="combo-legend">
+            <div class="prog-section-title">Как играть и комбо</div>
+            <div class="combo-legend-row"><b>Комбо 3+</b><span>Золотой шар (слияние <b>+2 тира</b>, два золотых = <b>+3</b>)</span></div>
+            <div class="combo-legend-row"><b>Комбо 4+</b><span>Взрыв случайного мелкого шара снизу</span></div>
+            <div class="combo-legend-row"><b>Комбо 5+</b><span>Радужный Джокер (сливается с любым шаром)</span></div>
+            <div class="combo-legend-row"><b>NEXT ⇄</b><span>Обмен текущего и следующего шара</span></div>
+          </div>
+          <div class="settings-actions">
+            <button id="btn-open-worlds-from-settings" class="secondary-btn">🧭 Миры и арены</button>
+            <button id="btn-open-leaderboard-from-settings" class="secondary-btn">🏆 Рейтинг ТОП-10</button>
+            <button id="btn-open-qr-from-settings" class="secondary-btn">📲 Поделиться / QR-код</button>
+            <button id="btn-reset-progress" class="small-btn reset-progress-btn">🔄 Сброс прогресса (Новый игрок)</button>
+          </div>
+          <div id="dev-tools-bar" class="dev-tools-bar hidden">
+            <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn">🎭 Показ</button>
+            <button id="btn-open-lab" class="small-btn">⚙️ Physics Lab</button>
+          </div>
+          <div id="settings-version" class="settings-version">Round Merge v0.8.9</div>
+        </div>
+      </div>
+
+      <!-- 7-Day Daily Rewards Modal -->
+      <div id="rewards-modal" class="overlay hidden">
+        <div class="modal rewards-modal">
+          <div class="lab-header">
+            <strong>Награды за вход</strong>
+            <div class="lab-actions">
+              <span id="rewards-streak" class="chap-tag">🔥 0 дн.</span>
+              <button id="btn-rewards-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div id="rewards-grid" class="rewards-grid"></div>
+          <button id="btn-claim-daily-reward" class="primary-btn">Забрать награду</button>
+        </div>
+      </div>
+
+      <!-- TOP-10 Leaderboard Modal -->
+      <div id="leaderboard-modal" class="overlay hidden">
+        <div class="modal leaderboard-modal">
+          <div class="lab-header">
+            <strong>Рейтинг ТОП-10</strong>
+            <div class="lab-actions">
+              <span id="lb-mode-tag" class="chap-tag">Лига</span>
+              <button id="btn-leaderboard-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+        </div>
+      </div>
+
+      <!-- QR Share & Install App Modal -->
+      <div id="qr-modal" class="overlay hidden">
+        <div class="modal qr-modal">
+          <div class="lab-header">
+            <strong>Поделиться / На экран</strong>
+            <div class="lab-actions">
+              <button id="btn-qr-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <p class="qr-subtitle">Наведи камеру телефона, чтобы открыть игру мгновенно:</p>
+          <div class="qr-box">
+            <canvas id="qr-canvas" width="220" height="220"></canvas>
+          </div>
+          <div id="qr-url-label" class="qr-url-label"></div>
+          <div class="qr-btn-row">
+            <button id="btn-share-link" class="primary-btn">Поделиться ссылкой</button>
+            <button id="btn-install-pwa" class="secondary-btn">📲 Добавить на главный экран</button>
+          </div>
+          <p id="ios-install-hint" class="ios-install-hint hidden">
+            На iPhone в Safari нажми <b>«Поделиться»</b> (значок со стрелкой внизу) → <b>«На экран Домой»</b> — игра откроется на весь экран как приложение и будет работать даже в самолёте без сети.
+          </p>
+        </div>
+      </div>
+
+      <!-- Physics Lab Drawer -->
+      <aside id="physics-lab" class="lab-drawer hidden">
+        <div class="lab-header">
+          <strong>Physics Lab (Live Tuning)</strong>
+          <div class="lab-actions">
+            <button id="btn-mode-toggle" class="small-btn mode-pill-btn">🎭 Режим: Показ</button>
+            <button id="btn-add-coins" class="small-btn">+100 <i class="coin-dot"></i></button>
+            <button id="btn-lab-reset" class="small-btn">Сброс</button>
+            <button id="btn-lab-close" class="small-btn">✕</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <label>
+            <span>Гравитация <b id="val-gravity">30</b></span>
+            <input id="inp-gravity" type="range" min="10" max="50" step="1" value="30" />
+          </label>
+          <label>
+            <span>Трение (Friction) <b id="val-friction">0.12</b></span>
+            <input id="inp-friction" type="range" min="0.0" max="0.6" step="0.02" value="0.12" />
+          </label>
+          <label>
+            <span>Отскок (Bounce) <b id="val-restitution">0.28</b></span>
+            <input id="inp-restitution" type="range" min="0.0" max="0.6" step="0.02" value="0.28" />
+          </label>
+          <label>
+            <span>Хитбокс (% от круга) <b id="val-collider">98.5%</b></span>
+            <input id="inp-collider" type="range" min="0.90" max="1.05" step="0.005" value="0.985" />
+          </label>
+          <label>
+            <span>Рост мёрджа (мс) <b id="val-mergems">90</b></span>
+            <input id="inp-mergems" type="range" min="0" max="250" step="10" value="90" />
+          </label>
+          <label>
+            <span>Импульс мёрджа <b id="val-impulse">1.8</b></span>
+            <input id="inp-impulse" type="range" min="0" max="4.0" step="0.2" value="1.8" />
+          </label>
+        </div>
+      </aside>
+    </div>
+
+  </body>
+</html>
