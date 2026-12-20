@@ -1,4 +1,5 @@
-const CACHE_NAME = 'round-merge-v0.9.4';
+const CACHE_PREFIX = 'round-merge-v';
+const CACHE_NAME = CACHE_PREFIX + '1.0.0';
 
 const PRECACHE_URLS = [
   './',
@@ -35,6 +36,7 @@ const PRECACHE_URLS = [
   './assets/packs/crystals/icons/tier-9.webp',
   './assets/packs/crystals/icons/tier-10.webp',
   './assets/packs/crystals/icons/tier-11.webp',
+  './assets/packs/crystals/icons/tier-12.webp',
   './assets/packs/crystals/cards/tier-11.webp',
 ];
 
@@ -52,7 +54,8 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+        Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME)
+          .map((k) => caches.delete(k)))
       )
       .then(() => self.clients.claim())
   );
@@ -60,7 +63,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || !request.url.startsWith('http')) return;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
   if (new URL(request.url).pathname.endsWith('/sw.js')) return;
 
   if (request.mode === 'navigate') {
@@ -69,28 +72,24 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response && response.status === 200) {
             const copy = response.clone();
-            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)));
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {}));
           }
           return response;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+        .catch(() => caches.open(CACHE_NAME).then((cache) => cache.match('./index.html')))
     );
     return;
   }
 
-  event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
-          }
-          return response;
-        })
-        .catch(() => cached || new Response('', { status: 503 }));
-
-      return cached || networkFetch;
-    })
-  );
+  if (!['script', 'style', 'image', 'font', 'manifest'].includes(request.destination)) return;
+  const cached = caches.open(CACHE_NAME).then((cache) => cache.match(request)).catch(() => null);
+  const refresh = fetch(request).then((response) => {
+    if (response.status === 200) {
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {}));
+    }
+    return response;
+  }).catch(() => new Response('', { status: 503 }));
+  event.waitUntil(refresh);
+  event.respondWith(cached.then((hit) => hit || refresh));
 });

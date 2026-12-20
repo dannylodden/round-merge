@@ -14,9 +14,9 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
-    <title>Round Merge</title>
-    <script type="module" crossorigin src="/round-merge/assets/index-MLmu54H_.js"></script>
-    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-CjedWSqQ.css">
+    <title>Round Merge</title>
+    <script type="module" crossorigin src="/round-merge/assets/index-B9nM--em.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-qeoC8fMm.css">
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -91,6 +91,7 @@
       <button id="goal-tracker-btn" class="goal-tracker-btn" type="button" title="Открыть цели и прогресс">
         <span id="goal-tracker-tag" class="goal-tracker-tag">Глава I</span>
         <span id="goal-tracker-text" class="goal-tracker-text">Собери Тир 6 • 1/6</span>
+        <span id="sling-badge" class="sling-badge is-hidden"></span>
         <span id="goal-tracker-cta" class="goal-tracker-cta">Цели ›<i id="goal-tracker-dot" class="goal-tracker-dot hidden"></i></span>
         <span class="goal-tracker-bar"><i id="goal-tracker-fill" style="width: 16%"></i></span>
       </button>
@@ -116,9 +117,6 @@
         <!-- Combo pill -->
         <div id="combo-badge" class="combo-badge is-hidden">COMBO x1.0</div>
         <div id="rival-pill" class="rival-pill hidden"></div>
-
-        <!-- Golden ball ready pill -->
-        <div id="sling-badge" class="sling-badge is-hidden">✦ ЗОЛОТОЙ ШАР • +2 тира (два золотых = +3)!</div>
 
         <!-- Card unlock toast -->
         <div id="unlock-toast" class="unlock-toast hidden"></div>
@@ -301,10 +299,12 @@
                 <img class="home-stat-ico-img" src="./assets/home/ico-top-trophy.webp" alt="" />
                 <strong id="home-best">0</strong>
               </button>
-              <div class="home-pill">
+              <button id="btn-home-perks" class="home-pill home-pill-btn" type="button" title="Улучшения (Перки) за монеты">
                 <img class="home-stat-ico-img" src="./assets/home/ico-top-coin.webp" alt="" />
                 <strong id="home-coins" class="home-coins-val">100</strong>
-              </div>
+                <span class="home-pill-plus" aria-hidden="true">⚡</span>
+                <i id="dot-home-perks" class="nav-dot hidden"></i>
+              </button>
             </div>
             <div class="home-top-actions">
               <button id="btn-home-rewards" class="icon-btn" aria-label="Награды дня" title="7-дневный календарь наград">
@@ -332,12 +332,6 @@
 
           <div id="home-world-card" class="home-world-card">
             <div class="home-crest-wrap">
-              <button id="btn-home-world-prev" class="home-crest-arrow home-crest-arrow-l" type="button" aria-label="Предыдущая глава">
-                <img src="./assets/home/btn-arrow-l.webp" alt="" />
-              </button>
-              <button id="btn-home-world-next" class="home-crest-arrow home-crest-arrow-r" type="button" aria-label="Следующая глава">
-                <img src="./assets/home/btn-arrow-r.webp" alt="" />
-              </button>
               <img class="home-wing-img home-wing-l" src="./assets/home/ui-crest-wing-l.webp" alt="" />
               <img class="home-wing-img home-wing-r" src="./assets/home/ui-crest-wing-r.webp" alt="" />
               <img id="home-world-ico" class="home-world-ico" src="./assets/packs/crystals/icons/tier-1.webp" alt="" />
@@ -366,7 +360,15 @@
           </div>
 
           <div class="home-cta-wrap">
-            <button id="btn-home-play" class="primary-btn home-play-btn"><span>ИГРАТЬ</span></button>
+            <div class="home-play-row">
+              <button id="btn-home-world-prev" class="home-crest-arrow home-crest-arrow-l" type="button" aria-label="Предыдущая глава">
+                <img src="./assets/home/btn-arrow-l.webp" alt="" />
+              </button>
+              <button id="btn-home-play" class="primary-btn home-play-btn"><span>ИГРАТЬ</span></button>
+              <button id="btn-home-world-next" class="home-crest-arrow home-crest-arrow-r" type="button" aria-label="Следующая глава">
+                <img src="./assets/home/btn-arrow-r.webp" alt="" />
+              </button>
+            </div>
             <button id="btn-home-newrun" class="small-btn home-newrun-btn hidden">↻ Начать заново</button>
             <button id="btn-home-try-world" class="ad-btn home-try-btn hidden" type="button"></button>
           </div>
@@ -475,19 +477,59 @@
             <div class="combo-legend-row"><b>Комбо 4+</b><span>Золотой шар (слияние <b>+2 тира</b>, два золотых = <b>+3</b>)</span></div>
             <div class="combo-legend-row"><b>Комбо 5+</b><span>Взрыв случайного мелкого шара снизу</span></div>
             <div class="combo-legend-row"><b>Комбо 6+</b><span>Радужный Джокер (сливается с любым шаром)</span></div>
-            <div class="combo-legend-row"><b>NEXT ⇄</b><span>Обмен текущего и следующего шара</span></div>
+            <div class="combo-legend-row"><b>NEXT ⇄</b><span>Обмен с 2 500 очков. После цены указаны ходы до бесплатного обмена. Следующий шар виден с рекорда 50 000.</span></div>
           </div>
           <div class="settings-actions">
+            <button id="btn-open-perks-from-settings" class="secondary-btn">⚡ Улучшения (Перки)</button>
             <button id="btn-open-worlds-from-settings" class="secondary-btn">🧭 Миры и арены</button>
             <button id="btn-open-leaderboard-from-settings" class="secondary-btn">🏆 Рейтинг ТОП-10</button>
             <button id="btn-open-qr-from-settings" class="secondary-btn">📲 Поделиться / QR-код</button>
+            <button id="btn-open-privacy-from-settings" class="secondary-btn">🛡️ О данных и конфиденциальности</button>
             <button id="btn-reset-progress" class="small-btn reset-progress-btn">🔄 Сброс прогресса (Новый игрок)</button>
           </div>
           <div id="dev-tools-bar" class="dev-tools-bar hidden">
             <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn">🎭 Показ</button>
             <button id="btn-open-lab" class="small-btn">⚙️ Physics Lab</button>
           </div>
-          <div id="settings-version" class="settings-version">Round Merge v0.9.0</div>
+          <div id="settings-version" class="settings-version">Round Merge v1.0.0</div>
+        </div>
+      </div>
+
+      <!-- Perks / Permanent Upgrades Modal -->
+      <div id="perks-modal" class="overlay hidden">
+        <div class="modal perks-modal">
+          <div class="lab-header">
+            <strong>⚡ Улучшения</strong>
+            <div class="lab-actions">
+              <span class="chap-tag perks-coins-tag"><i class="coin-dot"></i><b id="perks-coins-val" aria-live="polite">100</b></span>
+              <button id="btn-perks-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <p class="perks-subtitle">Постоянные улучшения действуют во всех мирах и сохраняются навсегда.</p>
+          <div id="perks-list" class="perks-list"></div>
+        </div>
+      </div>
+
+      <!-- Privacy & Data Policy Modal -->
+      <div id="privacy-modal" class="overlay hidden">
+        <div class="modal privacy-modal">
+          <div class="lab-header">
+            <strong>🛡️ О данных</strong>
+            <div class="lab-actions">
+              <button id="btn-privacy-close" class="small-btn">✕</button>
+            </div>
+          </div>
+          <div class="privacy-body">
+            <p><b>Персональные данные не собираются.</b> Игра работает без регистрации, не запрашивает ФИО, email, телефон, геолокацию и не использует сторонние трекеры аналитики.</p>
+            <p><b>Где хранится прогресс:</b></p>
+            <ul>
+              <li>Локально на вашем устройстве (<code>localStorage</code>) — рекорд, монеты, открытые карточки, улучшения и настройки звука.</li>
+              <li>В облаке игровой площадки (Яндекс Игры или Telegram CloudStorage), если игра запущена внутри неё — только обезличенный игровой прогресс.</li>
+            </ul>
+            <p><b>Реклама и рейтинги:</b> показ рекламы и таблица лидеров полностью обслуживаются площадкой (Яндекс Игры) в соответствии с её правилами конфиденциальности.</p>
+            <p><b>Удаление данных:</b> вы можете в любой момент очистить весь прогресс кнопкой «Сброс прогресса» в Настройках.</p>
+          </div>
+          <button id="btn-privacy-ok" class="primary-btn">Понятно</button>
         </div>
       </div>
 
@@ -497,9 +539,12 @@
           <div class="lab-header">
             <strong>Награды за вход</strong>
             <div class="lab-actions">
-              <span id="rewards-streak" class="chap-tag">🔥 0 дн.</span>
               <button id="btn-rewards-close" class="small-btn">✕</button>
             </div>
+          </div>
+          <div class="rewards-summary">
+            <span id="rewards-streak" class="chap-tag">🔥 0 дн.</span>
+            <span class="chap-tag perks-coins-tag"><i class="coin-dot"></i><b id="rewards-coins-val" aria-live="polite"></b></span>
           </div>
           <div id="rewards-grid" class="rewards-grid"></div>
           <button id="btn-claim-daily-reward" class="primary-btn">Забрать награду</button>
