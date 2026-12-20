@@ -14,11 +14,11 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
-    <title>Round Merge</title>
-    <script type="module" crossorigin src="/round-merge/assets/index-B9nM--em.js"></script>
-    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-qeoC8fMm.css">
+    <title>Round Merge</title>
+    <script type="module" crossorigin src="/round-merge/assets/index-C_jjvVx1.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-R-0poH7u.css">
   </head>
-  <body>
+  <body data-hud="07">
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
       <defs>
         <linearGradient id="gold-grad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -34,22 +34,22 @@
       <header class="hud">
         <div class="hud-stats">
           <div class="stat-pill">
-            <span class="stat-label">SCORE</span>
+            <span class="stat-label">Счёт</span>
             <span id="ui-score" class="stat-value">0</span>
           </div>
           <div class="stat-pill">
-            <span class="stat-label">BEST</span>
+            <span class="stat-label">Рекорд</span>
             <span id="ui-best" class="stat-value">0</span>
           </div>
           <div class="stat-pill">
-            <span class="stat-label">COINS</span>
+            <span class="stat-label">Монеты</span>
             <span id="ui-coins" class="stat-value coins-val">100</span>
           </div>
         </div>
 
         <div class="hud-right">
           <button id="btn-swap" class="next-box next-swap-btn" title="Нажми, чтобы поменять текущий и следующий шар">
-            <span class="stat-label">NEXT <span id="swap-badge" class="swap-badge">⇄</span></span>
+            <span class="stat-label">Далее <span id="swap-badge" class="swap-badge">⇄</span></span>
             <canvas id="next-preview" width="40" height="40"></canvas>
           </button>
           <button id="btn-home" class="icon-btn" aria-label="На главную" title="На главную">
@@ -226,30 +226,34 @@
           <div id="card-reveal-badge" class="card-reveal-badge">✦ НОВАЯ КАРТОЧКА! ✦</div>
 
           <div id="card-reveal-frame" class="card-reveal-scene">
-            <div id="card-reveal-flipper" class="card-reveal-flipper">
-              <div class="card-face card-face-back">
-                <img id="card-reveal-back-img" src="" alt="Рубашка карточки" class="card-back-img" />
-                <div class="card-back-sheen" aria-hidden="true"></div>
-              </div>
-              <div class="card-face card-face-front">
-                <div class="card-front-art-wrap">
-                  <img id="card-reveal-img" src="" alt="" class="card-reveal-img" />
-                  <div class="card-front-holo" aria-hidden="true"></div>
+            <div class="card-reveal-tilt">
+              <div class="card-reveal-arrival">
+                <div id="card-reveal-flipper" class="card-reveal-flipper">
+                  <div class="card-face card-face-back">
+                    <img id="card-reveal-back-img" draggable="false" alt="Рубашка карточки" class="card-back-img" />
+                    <div class="card-back-sheen" aria-hidden="true"></div>
+                  </div>
+                  <div class="card-face card-face-front">
+                    <div class="card-front-art-wrap">
+                      <img id="card-reveal-img" draggable="false" alt="" class="card-reveal-img" />
+                      <div class="card-front-holo" aria-hidden="true"></div>
+                    </div>
+                    <img src="./assets/home/ui-card-frame-pearl.webp" alt="" class="card-front-frame" aria-hidden="true" />
+                    <span id="card-reveal-tier" class="card-front-tier"></span>
+                  </div>
                 </div>
-                <img src="./assets/home/ui-card-frame-prismatic.webp" alt="" class="card-front-frame" aria-hidden="true" />
-                <span id="card-reveal-medallion" class="card-front-medallion"></span>
               </div>
             </div>
           </div>
 
-          <div id="card-reveal-tap-hint" class="card-reveal-tap-hint">✦ Нажми, чтобы открыть ✦</div>
+          <div id="card-reveal-tap-hint" class="card-reveal-tap-hint">Проведи, чтобы наклонить<br>Нажми, чтобы открыть</div>
 
           <div id="card-reveal-meta" class="card-reveal-meta">
             <h3 id="card-reveal-name" class="card-reveal-name"></h3>
             <div id="card-reveal-sub" class="card-reveal-sub"></div>
           </div>
 
-          <button id="btn-card-reveal-close" class="primary-btn card-reveal-cta">Забрать в коллекцию</button>
+          <button id="btn-card-reveal-close" class="primary-btn card-reveal-cta">Забрать</button>
         </div>
       </div>
 
@@ -477,7 +481,7 @@
             <div class="combo-legend-row"><b>Комбо 4+</b><span>Золотой шар (слияние <b>+2 тира</b>, два золотых = <b>+3</b>)</span></div>
             <div class="combo-legend-row"><b>Комбо 5+</b><span>Взрыв случайного мелкого шара снизу</span></div>
             <div class="combo-legend-row"><b>Комбо 6+</b><span>Радужный Джокер (сливается с любым шаром)</span></div>
-            <div class="combo-legend-row"><b>NEXT ⇄</b><span>Обмен с 2 500 очков. После цены указаны ходы до бесплатного обмена. Следующий шар виден с рекорда 50 000.</span></div>
+            <div class="combo-legend-row"><b>Далее ⇄</b><span>Обмен с 2 500 очков. После цены указаны ходы до бесплатного обмена. Следующий шар виден с рекорда 50 000.</span></div>
           </div>
           <div class="settings-actions">
             <button id="btn-open-perks-from-settings" class="secondary-btn">⚡ Улучшения (Перки)</button>
@@ -491,7 +495,7 @@
             <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn">🎭 Показ</button>
             <button id="btn-open-lab" class="small-btn">⚙️ Physics Lab</button>
           </div>
-          <div id="settings-version" class="settings-version">Round Merge v1.0.0</div>
+          <div id="settings-version" class="settings-version">Round Merge v1.0.1</div>
         </div>
       </div>
 
@@ -610,8 +614,8 @@
             <input id="inp-friction" type="range" min="0.0" max="0.6" step="0.02" value="0.12" />
           </label>
           <label>
-            <span>Отскок (Bounce) <b id="val-restitution">0.28</b></span>
-            <input id="inp-restitution" type="range" min="0.0" max="0.6" step="0.02" value="0.28" />
+            <span>Отскок (Bounce) <b id="val-restitution">0.18</b></span>
+            <input id="inp-restitution" type="range" min="0.0" max="0.6" step="0.02" value="0.18" />
           </label>
           <label>
             <span>Хитбокс (% от круга) <b id="val-collider">98.5%</b></span>
@@ -628,6 +632,6 @@
         </div>
       </aside>
     </div>
-
+
   </body>
 </html>
