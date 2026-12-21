@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'round-merge-v';
-const CACHE_NAME = CACHE_PREFIX + '1.0.2';
+const CACHE_NAME = CACHE_PREFIX + '1.0.3';
 
 const PRECACHE_URLS = [
   './',
@@ -13,7 +13,6 @@ const PRECACHE_URLS = [
   './assets/home/ui-crest-ribbon.webp',
   './assets/home/ui-logo-plaque.webp',
   './assets/home/ui-modal-frame.webp',
-  './assets/home/ui-card-frame-pearl.webp',
   './fonts/cormorant-garamond-cyrillic-700-normal.woff2',
   './fonts/cormorant-garamond-latin-700-normal.woff2',
   './assets/home/btn-arrow-l.webp',
