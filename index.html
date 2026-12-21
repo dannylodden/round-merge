@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
     <title>Round Merge</title>
-    <script type="module" crossorigin src="/round-merge/assets/index-zZabcXgj.js"></script>
-    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-C7dH7Vze.css">
+    <script type="module" crossorigin src="/round-merge/assets/index-JFW5_oiG.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-nTS-v6d-.css">
   </head>
   <body data-hud="07">
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -94,6 +94,7 @@
         <span id="sling-badge" class="sling-badge is-hidden"></span>
         <span id="goal-tracker-cta" class="goal-tracker-cta">Цели ›<i id="goal-tracker-dot" class="goal-tracker-dot hidden"></i></span>
         <span class="goal-tracker-bar"><i id="goal-tracker-fill" style="width: 16%"></i></span>
+        <span id="run-notice" class="run-notice" role="status" aria-live="polite"></span>
       </button>
 
       <!-- Playfield -->
@@ -118,8 +119,8 @@
         <div id="combo-badge" class="combo-badge is-hidden">COMBO x1.0</div>
         <div id="rival-pill" class="rival-pill hidden"></div>
 
-        <!-- Card unlock toast -->
-        <div id="unlock-toast" class="unlock-toast hidden"></div>
+        <!-- Feedback for menu actions -->
+        <div id="unlock-toast" class="unlock-toast hidden" role="status" aria-live="polite"></div>
 
         <!-- Danger countdown badge -->
         <div id="danger-badge" class="danger-badge is-hidden">
@@ -238,7 +239,21 @@
                       <img id="card-reveal-img" draggable="false" alt="" class="card-reveal-img" />
                       <div class="card-front-holo" aria-hidden="true"></div>
                     </div>
-                    <img src="./assets/home/ui-card-frame-pearl.webp" alt="" class="card-front-frame" aria-hidden="true" />
+                    <svg class="card-front-frame" viewBox="0 0 200 300" aria-hidden="true">
+                      <defs>
+                        <clipPath id="card-border"><path id="card-border-cut" clip-rule="evenodd" /></clipPath>
+                        <linearGradient id="card-metal" x2="35%" y2="100%">
+                          <stop stop-color="#fff2ce" /><stop offset=".23" stop-color="#a86739" />
+                          <stop offset=".45" stop-color="#ffecb1" /><stop offset=".78" stop-color="#a46738" />
+                          <stop offset="1" stop-color="#ffe7a9" />
+                        </linearGradient>
+                      </defs>
+                      <image id="card-border-art" width="200" height="300" clip-path="url(#card-border)" />
+                      <g fill="none" stroke-linejoin="round" stroke="#29170e" stroke-width="3.6">
+                        <path id="card-border-rim" />
+                        <use href="#card-border-rim" stroke="url(#card-metal)" stroke-width="1.85" />
+                      </g>
+                    </svg>
                     <span id="card-reveal-tier" class="card-front-tier"></span>
                   </div>
                 </div>
@@ -246,14 +261,14 @@
             </div>
           </div>
 
-          <div id="card-reveal-tap-hint" class="card-reveal-tap-hint">Проведи, чтобы наклонить<br>Нажми, чтобы открыть</div>
-
-          <div id="card-reveal-meta" class="card-reveal-meta">
-            <h3 id="card-reveal-name" class="card-reveal-name"></h3>
-            <div id="card-reveal-sub" class="card-reveal-sub"></div>
+          <div class="card-reveal-footer">
+            <div id="card-reveal-tap-hint" class="card-reveal-tap-hint">Проведи, чтобы наклонить<br>Нажми, чтобы открыть</div>
+            <div id="card-reveal-meta" class="card-reveal-meta">
+              <h3 id="card-reveal-name" class="card-reveal-name"></h3>
+              <div id="card-reveal-sub" class="card-reveal-sub"></div>
+            </div>
+            <button id="btn-card-reveal-close" class="primary-btn card-reveal-cta">Забрать</button>
           </div>
-
-          <button id="btn-card-reveal-close" class="primary-btn card-reveal-cta">Забрать</button>
         </div>
       </div>
 
@@ -495,7 +510,7 @@
             <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn">🎭 Показ</button>
             <button id="btn-open-lab" class="small-btn">⚙️ Physics Lab</button>
           </div>
-          <div id="settings-version" class="settings-version">Round Merge v1.0.2</div>
+          <div id="settings-version" class="settings-version">Round Merge v1.0.3</div>
         </div>
       </div>
 
