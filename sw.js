@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'round-merge-v';
-const CACHE_NAME = CACHE_PREFIX + '1.0.4-1';
+const CACHE_NAME = CACHE_PREFIX + '1.0.5';
 
 const PRECACHE_URLS = [
   './',
@@ -8,11 +8,30 @@ const PRECACHE_URLS = [
   './fonts/rubik-cyrillic.woff2',
   './fonts/rubik-latin.woff2',
   './assets/home/arch-header-v4.webp',
+  './assets/home/bg-crystals.webp',
+  './assets/home/btn-play-emerald.webp',
+  './assets/home/ico-cards.webp',
+  './assets/home/ico-daily.webp',
+  './assets/home/ico-goals.webp',
+  './assets/home/ico-worlds.webp',
+  './assets/home/ico-top-coin.webp',
+  './assets/home/ico-top-gear.webp',
+  './assets/home/ico-top-gift.webp',
+  './assets/home/ico-top-palette.webp',
+  './assets/home/ico-top-sound.webp',
+  './assets/home/ico-top-trophy.webp',
+  './assets/home/ui-bottom-dock.webp',
+  './assets/home/ui-card-frame-pearl.webp',
+  './assets/home/ui-card-frame-prismatic.webp',
   './assets/home/ui-crest-wing-l.webp',
   './assets/home/ui-crest-wing-r.webp',
   './assets/home/ui-crest-ribbon.webp',
+  './assets/home/ui-goals-frame.webp',
   './assets/home/ui-logo-plaque.webp',
   './assets/home/ui-modal-frame.webp',
+  './assets/home/ui-star-off.webp',
+  './assets/home/ui-star-on.webp',
+  './assets/home/ui-top-bar.webp',
   './fonts/cormorant-garamond-cyrillic-700-normal.woff2',
   './fonts/cormorant-garamond-latin-700-normal.woff2',
   './assets/home/btn-arrow-l.webp',
@@ -38,6 +57,12 @@ const PRECACHE_URLS = [
   './assets/packs/crystals/icons/tier-10.webp',
   './assets/packs/crystals/icons/tier-11.webp',
   './assets/packs/crystals/icons/tier-12.webp',
+  './assets/packs/crystals/cards/card-back.webp',
+  './assets/packs/crystals/cards/card-back-n.webp',
+  './assets/packs/crystals/cards/card-back-pbr.webp',
+  './assets/packs/crystals/cards/card-frame.webp',
+  './assets/packs/crystals/cards/card-frame-n.webp',
+  './assets/packs/crystals/cards/card-frame-pbr.webp',
   './assets/packs/crystals/cards/tier-11.webp',
 ];
 
