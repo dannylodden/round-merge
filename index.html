@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
     <title>Round Merge</title>
-    <script type="module" crossorigin src="/round-merge/assets/index-JFW5_oiG.js"></script>
-    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-nTS-v6d-.css">
+    <script type="module" crossorigin src="/round-merge/assets/index-D3cFsx3m.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-CGbSDAgN.css">
   </head>
   <body data-hud="07">
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -134,7 +134,7 @@
             <p class="revive-sub">Уберёт 4 верхних шара и даст второй шанс!</p>
             <div class="revive-timer-bar"><i id="revive-bar-fill"></i></div>
             <div id="revive-timer-text" class="revive-timer-text">5</div>
-            <button id="btn-revive-ad" class="ad-btn">🎬 Спасти (Ad)</button>
+            <button id="btn-revive-ad" class="ad-btn">Спасти за рекламу</button>
             <button id="btn-revive-coins" class="primary-btn">Спасти • <span id="revive-coin-cost">100</span> <i class="coin-dot"></i></button>
             <button id="btn-revive-skip" class="small-btn">Нет, завершить</button>
           </div>
@@ -212,7 +212,7 @@
           </span>
           <span id="cost-removelow" class="b-cost">
             <svg class="b-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 4v6l5-3-5-3z"/></svg>
-            Ad
+            Реклама
           </span>
         </button>
       </footer>
@@ -239,21 +239,7 @@
                       <img id="card-reveal-img" draggable="false" alt="" class="card-reveal-img" />
                       <div class="card-front-holo" aria-hidden="true"></div>
                     </div>
-                    <svg class="card-front-frame" viewBox="0 0 200 300" aria-hidden="true">
-                      <defs>
-                        <clipPath id="card-border"><path id="card-border-cut" clip-rule="evenodd" /></clipPath>
-                        <linearGradient id="card-metal" x2="35%" y2="100%">
-                          <stop stop-color="#fff2ce" /><stop offset=".23" stop-color="#a86739" />
-                          <stop offset=".45" stop-color="#ffecb1" /><stop offset=".78" stop-color="#a46738" />
-                          <stop offset="1" stop-color="#ffe7a9" />
-                        </linearGradient>
-                      </defs>
-                      <image id="card-border-art" width="200" height="300" clip-path="url(#card-border)" />
-                      <g fill="none" stroke-linejoin="round" stroke="#29170e" stroke-width="3.6">
-                        <path id="card-border-rim" />
-                        <use href="#card-border-rim" stroke="url(#card-metal)" stroke-width="1.85" />
-                      </g>
-                    </svg>
+                    <img class="card-front-frame" alt="" draggable="false" />
                     <span id="card-reveal-tier" class="card-front-tier"></span>
                   </div>
                 </div>
@@ -353,7 +339,9 @@
             <div class="home-crest-wrap">
               <img class="home-wing-img home-wing-l" src="./assets/home/ui-crest-wing-l.webp" alt="" />
               <img class="home-wing-img home-wing-r" src="./assets/home/ui-crest-wing-r.webp" alt="" />
-              <img id="home-world-ico" class="home-world-ico" src="./assets/packs/crystals/icons/tier-1.webp" alt="" />
+              <div class="home-world-orb">
+                <img id="home-world-ico" class="home-world-ico" src="./assets/packs/crystals/icons/tier-1.webp" alt="" />
+              </div>
               <div class="home-ribbon-group">
                 <img class="home-ribbon-img" src="./assets/home/ui-crest-ribbon.webp" alt="" />
                 <svg class="home-chapter-ribbon-svg" viewBox="0 0 274 177" aria-hidden="true">
@@ -496,7 +484,7 @@
             <div class="combo-legend-row"><b>Комбо 4+</b><span>Золотой шар (слияние <b>+2 тира</b>, два золотых = <b>+3</b>)</span></div>
             <div class="combo-legend-row"><b>Комбо 5+</b><span>Взрыв случайного мелкого шара снизу</span></div>
             <div class="combo-legend-row"><b>Комбо 6+</b><span>Радужный Джокер (сливается с любым шаром)</span></div>
-            <div class="combo-legend-row"><b>Далее ⇄</b><span>Обмен с 2 500 очков. После цены указаны ходы до бесплатного обмена. Следующий шар виден с рекорда 50 000.</span></div>
+            <div class="combo-legend-row"><b>Далее ⇄</b><span>Обмен с 2 500 очков. После цены указаны ходы до бесплатного обмена. Следующий шар виден с рекорда 10 000.</span></div>
           </div>
           <div class="settings-actions">
             <button id="btn-open-perks-from-settings" class="secondary-btn">⚡ Улучшения (Перки)</button>
