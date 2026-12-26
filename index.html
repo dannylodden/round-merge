@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png?v=1012" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=1012" />
     <title>Round Merge</title>
-    <script type="module" crossorigin src="/round-merge/assets/index-BXEFGySV.js"></script>
-    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-BrglYpbW.css">
+    <script type="module" crossorigin src="/round-merge/assets/index-DCGuNW6E.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-D4pgDvAV.css">
   </head>
   <body data-hud="07">
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -127,13 +127,13 @@
         <div id="revive-overlay" class="overlay hidden">
           <div class="modal revive-modal modal-v2">
             <h2>Спасти раунд?</h2>
+            <button id="btn-revive-skip" class="revive-close-btn hidden" aria-label="Закрыть">✕</button>
             <div class="modal-v2-body">
               <p class="revive-sub">Уберёт 4 верхних шара и даст второй шанс!</p>
               <div class="revive-timer-bar"><i id="revive-bar-fill"></i></div>
               <div id="revive-timer-text" class="revive-timer-text">5</div>
-              <button id="btn-revive-ad" class="ad-btn">Спасти за рекламу</button>
-              <button id="btn-revive-coins" class="primary-btn">Спасти • <span id="revive-coin-cost">100</span> <i class="coin-dot"></i></button>
-              <button id="btn-revive-skip" class="small-btn">Нет, завершить</button>
+              <button id="btn-revive-ad" class="ad-btn"><img class="ad-btn-ico" src="./assets/home/ico-hud-ad.webp" alt="" /><span class="btn-label">СПАСТИ</span><img class="ad-btn-ico" src="./assets/home/ico-hud-ad-r.webp" alt="" /></button>
+              <button id="btn-revive-coins" class="primary-btn"><img class="ad-btn-ico is-mirrored" src="./assets/home/ico-top-coin.webp" alt="" /><span class="btn-label">СПАСТИ • <span id="revive-coin-cost">100</span></span><img class="ad-btn-ico" src="./assets/home/ico-top-coin.webp" alt="" /></button>
             </div>
           </div>
         </div>
@@ -249,10 +249,14 @@
                 </div>
               </div>
             </div>
+            <div id="card-rotate-hint" class="card-rotate-hint" aria-hidden="true">
+              <img class="card-rotate-arc card-rotate-arc-left" src="./assets/home/ico-card-side-arc.webp" alt="" draggable="false" />
+              <img class="card-rotate-arc card-rotate-arc-right" src="./assets/home/ico-card-side-arc.webp" alt="" draggable="false" />
+            </div>
           </div>
 
           <div class="card-reveal-footer">
-            <div id="card-reveal-tap-hint" class="card-reveal-tap-hint">Проведи, чтобы наклонить<br>Нажми, чтобы открыть</div>
+            <div id="card-reveal-tap-hint" class="card-reveal-tap-hint">Нажми, чтобы открыть</div>
             <div id="card-reveal-meta" class="card-reveal-meta">
               <h3 id="card-reveal-name" class="card-reveal-name"></h3>
               <div id="card-reveal-sub" class="card-reveal-sub"></div>
@@ -504,7 +508,7 @@
               <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn">🎭 Показ</button>
               <button id="btn-open-lab" class="small-btn">⚙️ Physics Lab</button>
             </div>
-            <div id="settings-version" class="settings-version">Round Merge v1.0.13</div>
+            <div id="settings-version" class="settings-version">Round Merge v1.0.14</div>
           </div>
         </div>
       </div>
