@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'round-merge-v';
-const CACHE_NAME = CACHE_PREFIX + '1.0.9';
+const CACHE_NAME = CACHE_PREFIX + '1.0.10';
 
 const PRECACHE_URLS = [
   './',
@@ -14,12 +14,22 @@ const PRECACHE_URLS = [
   './assets/home/ico-daily.webp',
   './assets/home/ico-goals.webp',
   './assets/home/ico-worlds.webp',
+  './assets/home/ico-top-bolt.webp',
   './assets/home/ico-top-coin.webp',
   './assets/home/ico-top-gear.webp',
   './assets/home/ico-top-gift.webp',
   './assets/home/ico-top-palette.webp',
   './assets/home/ico-top-sound.webp',
+  './assets/home/ico-top-sound-off.webp',
   './assets/home/ico-top-trophy.webp',
+  './assets/home/ico-hud-ad.webp',
+  './assets/home/ico-hud-home.webp',
+  './assets/home/ico-hud-restart.webp',
+  './assets/home/ico-hud-swap.webp',
+  './assets/home/ico-boost-magnet.webp',
+  './assets/home/ico-boost-remove.webp',
+  './assets/home/ico-boost-shake.webp',
+  './assets/home/ico-boost-upgrade.webp',
   './assets/home/ui-bottom-dock.webp',
   './assets/home/ui-card-frame-pearl.webp',
   './assets/home/ui-card-frame-prismatic.webp',

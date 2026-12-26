@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
     <title>Round Merge</title>
-    <script type="module" crossorigin src="/round-merge/assets/index-Diy--JkR.js"></script>
-    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-CGSiDRTl.css">
+    <script type="module" crossorigin src="/round-merge/assets/index-Bl4WxIYA.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-Hrd20Bs6.css">
   </head>
   <body data-hud="07">
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -49,37 +49,25 @@
 
         <div class="hud-right">
           <button id="btn-swap" class="next-box next-swap-btn" title="Нажми, чтобы поменять текущий и следующий шар">
-            <span class="stat-label">Далее <span id="swap-badge" class="swap-badge">⇄</span></span>
+            <span class="stat-label">Далее <span id="swap-badge" class="swap-badge"><img class="hud-swap-img" src="./assets/home/ico-hud-swap.webp" alt="" /></span></span>
             <canvas id="next-preview" width="40" height="40"></canvas>
           </button>
           <button id="btn-home" class="icon-btn" aria-label="На главную" title="На главную">
-            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-            </svg>
+            <img class="hud-ico-img" src="./assets/home/ico-hud-home.webp" alt="" />
           </button>
           <button id="btn-worlds" class="icon-btn worlds-btn" aria-label="Миры и режимы" title="Миры, арены и Забег дня">
-            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.94 6.06-2.12 5.76-5.76 2.12 2.12-5.76 5.76-2.12zM12 10.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/>
-            </svg>
+            <img class="hud-ico-img" src="./assets/home/ico-worlds.webp" alt="" />
             <span id="worlds-dot" class="worlds-dot hidden"></span>
           </button>
           <button id="btn-collection" class="icon-btn" aria-label="Коллекция" title="Коллекция карточек">
-            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill-rule="evenodd" d="M4 5.5C4 4.12 5.12 3 6.5 3h7C14.88 3 16 4.12 16 5.5V6h-2v-.5c0-.28-.22-.5-.5-.5h-7c-.28 0-.5.22-.5.5v10c0 .28.22.5.5.5H7v2h-.5C5.12 18 4 16.88 4 15.5v-10zM8 8.5C8 7.12 9.12 6 10.5 6h7C18.88 6 20 7.12 20 8.5v10c0 1.38-1.12 2.5-2.5 2.5h-7C9.12 21 8 19.88 8 18.5v-10zm6 1.3L11.2 13.5 14 17.2l2.8-3.7L14 9.8z"/>
-            </svg>
+            <img class="hud-ico-img" src="./assets/home/ico-cards.webp" alt="" />
           </button>
           <button id="btn-sound" class="icon-btn" aria-label="Звук" title="Звук">
-            <svg class="hud-ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/>
-            </svg>
-            <svg class="hud-ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-            </svg>
+            <img class="hud-ico-img ico-sound-on" src="./assets/home/ico-top-sound.webp" alt="" />
+            <img class="hud-ico-img ico-sound-off" src="./assets/home/ico-top-sound-off.webp" alt="" />
           </button>
           <button id="btn-restart" class="icon-btn" aria-label="Заново" title="Заново">
-            <svg class="hud-ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
-            </svg>
+            <img class="hud-ico-img" src="./assets/home/ico-hud-restart.webp" alt="" />
           </button>
         </div>
       </header>
@@ -194,32 +182,32 @@
       <footer class="booster-bar">
         <button id="btn-boost-upgrade" class="booster-btn">
           <span class="b-title">
-            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 6h-4v8h-4V9H6l6-6zm-7 16h14v2H5v-2z"/></svg>
+            <img class="b-ico-img" src="./assets/home/ico-boost-upgrade.webp" alt="" />
             +1 тир
           </span>
           <span id="cost-upgrade" class="b-cost"><i class="coin-dot"></i>60</span>
         </button>
         <button id="btn-boost-remove" class="booster-btn">
           <span class="b-title">
-            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9z"/></svg>
+            <img class="b-ico-img" src="./assets/home/ico-boost-remove.webp" alt="" />
             Удалить
           </span>
           <span id="cost-remove" class="b-cost"><i class="coin-dot"></i>50</span>
         </button>
         <button id="btn-boost-shake" class="booster-btn">
           <span class="b-title">
-            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l3-3 3 3-3 3-3-3zm10 0l3-3 3 3-3 3-3-3zM9 15l3-3 3 3-3 3-3-3zM3 19h18v2H3v-2z"/></svg>
+            <img class="b-ico-img" src="./assets/home/ico-boost-shake.webp" alt="" />
             Встряска
           </span>
           <span id="cost-shake" class="b-cost"><i class="coin-dot"></i>30</span>
         </button>
         <button id="btn-boost-removelow" class="booster-btn booster-ad">
           <span class="b-title">
-            <svg class="b-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v7a7 7 0 0 0 14 0V4h-4v7a3 3 0 0 1-6 0V4H5zm0-2h4v2H5V2zm10 0h4v2h-4V2z"/></svg>
+            <img class="b-ico-img" src="./assets/home/ico-boost-magnet.webp" alt="" />
             Магнит
           </span>
           <span id="cost-removelow" class="b-cost">
-            <svg class="b-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 4v6l5-3-5-3z"/></svg>
+            <img class="b-ico-sm-img" src="./assets/home/ico-hud-ad.webp" alt="" />
             Реклама
           </span>
         </button>
@@ -312,7 +300,7 @@
               <button id="btn-home-perks" class="home-pill home-pill-btn" type="button" title="Улучшения (Перки) за монеты">
                 <img class="home-stat-ico-img" src="./assets/home/ico-top-coin.webp" alt="" />
                 <strong id="home-coins" class="home-coins-val">100</strong>
-                <span class="home-pill-plus" aria-hidden="true">⚡</span>
+                <img class="home-pill-bolt-img" src="./assets/home/ico-top-bolt.webp" alt="" aria-hidden="true" />
                 <i id="dot-home-perks" class="nav-dot hidden"></i>
               </button>
             </div>
@@ -326,9 +314,7 @@
               </button>
               <button id="btn-home-sound" class="icon-btn" aria-label="Звук" title="Звук">
                 <img class="home-top-ico-img ico-sound-on" src="./assets/home/ico-top-sound.webp" alt="" />
-                <svg class="hud-ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-                </svg>
+                <img class="home-top-ico-img ico-sound-off" src="./assets/home/ico-top-sound-off.webp" alt="" />
               </button>
               <button id="btn-home-menu" class="icon-btn" aria-label="Настройки" title="Настройки">
                 <img class="home-top-ico-img" src="./assets/home/ico-top-gear.webp" alt="" />
@@ -510,7 +496,7 @@
               <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn">🎭 Показ</button>
               <button id="btn-open-lab" class="small-btn">⚙️ Physics Lab</button>
             </div>
-            <div id="settings-version" class="settings-version">Round Merge v1.0.9</div>
+            <div id="settings-version" class="settings-version">Round Merge v1.0.10</div>
           </div>
         </div>
       </div>
