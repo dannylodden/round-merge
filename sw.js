@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'round-merge-v';
-const CACHE_NAME = CACHE_PREFIX + '1.0.12';
+const CACHE_NAME = CACHE_PREFIX + '1.0.13';
 
 const PRECACHE_URLS = [
   './',
