@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png?v=1012" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=1012" />
     <title>Round Merge</title>
-    <script type="module" crossorigin src="/round-merge/assets/index-CzBtOCcX.js"></script>
-    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-BHPbxyWQ.css">
+    <script type="module" crossorigin src="/round-merge/assets/index-BqcG8_2g.js"></script>
+    <link rel="stylesheet" crossorigin href="/round-merge/assets/index-DFvAST0a.css">
   </head>
   <body data-hud="07">
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -127,12 +127,10 @@
         <div id="revive-overlay" class="overlay hidden">
           <div class="modal revive-modal modal-v2">
             <h2>Спасти раунд?</h2>
-            <button id="btn-revive-skip" class="revive-close-btn hidden" aria-label="Закрыть">✕</button>
+            <button id="btn-revive-skip" class="revive-close-btn" aria-label="Завершить раунд" title="Завершить раунд">✕</button>
             <div class="modal-v2-body">
-              <p class="revive-sub">Уберёт 4 верхних шара и даст второй шанс!</p>
-              <div class="revive-timer-bar"><i id="revive-bar-fill"></i></div>
-              <div id="revive-timer-text" class="revive-timer-text">5</div>
-              <button id="btn-revive-ad" class="ad-btn"><img class="ad-btn-ico" src="./assets/home/ico-hud-ad.webp" alt="" /><span class="btn-label">СПАСТИ</span><img class="ad-btn-ico" src="./assets/home/ico-hud-ad-r.webp" alt="" /></button>
+              <p class="revive-sub">Убери 4 верхних шара и продолжай игру.</p>
+              <button id="btn-revive-ad" class="ad-btn"><img class="ad-btn-ico" src="./assets/home/ico-hud-ad.webp" alt="" /><span class="btn-label">Спасти за рекламу</span><img class="ad-btn-ico" src="./assets/home/ico-hud-ad-r.webp" alt="" /></button>
               <button id="btn-revive-coins" class="primary-btn"><img class="ad-btn-ico is-mirrored" src="./assets/home/ico-top-coin.webp" alt="" /><span class="btn-label">СПАСТИ • <span id="revive-coin-cost">100</span></span><img class="ad-btn-ico" src="./assets/home/ico-top-coin.webp" alt="" /></button>
             </div>
           </div>
@@ -379,7 +377,7 @@
                 <img src="./assets/home/btn-arrow-r.webp" alt="" />
               </button>
             </div>
-            <button id="btn-home-newrun" class="small-btn home-newrun-btn hidden">↻ Начать заново</button>
+            <button id="btn-home-newrun" class="small-btn home-newrun-btn hidden"><img class="home-sec-ico" src="./assets/home/ico-hud-restart.webp" alt="" /><span>Начать заново</span></button>
             <button id="btn-home-try-world" class="ad-btn home-try-btn hidden" type="button"></button>
           </div>
 
@@ -491,10 +489,12 @@
             </div>
             <div id="combo-legend" class="combo-legend">
               <div class="prog-section-title">Как играть и комбо</div>
-              <div class="combo-legend-row"><b>Комбо 4+</b><span>Золотой шар (слияние <b>+2 тира</b>, два золотых = <b>+3</b>)</span></div>
-              <div class="combo-legend-row"><b>Комбо 5+</b><span>Взрыв случайного мелкого шара снизу</span></div>
-              <div class="combo-legend-row"><b>Комбо 6+</b><span>Радужный Джокер (сливается с любым шаром)</span></div>
-              <div class="combo-legend-row"><b>Далее ⇄</b><span>Обмен с 2 500 очков. После цены указаны ходы до бесплатного обмена. Следующий шар виден с рекорда 10 000.</span></div>
+              <div class="combo-legend-row"><b>Бросок</b><span>Зажми кнопку мыши или коснись экрана, наведи шар и отпусти. Соединяй одинаковые шары и не давай им задержаться над красной линией.</span></div>
+              <div class="combo-legend-row"><b>Комбо 4+</b><span>От <span data-unlock-score="goldenCombo"></span> очков. Золотой шар даёт +2 тира, два золотых — +3.</span></div>
+              <div class="combo-legend-row"><b>Комбо 5+</b><span>От <span data-unlock-score="explodeCombo"></span> очков. Внизу лопается один мелкий шар.</span></div>
+              <div class="combo-legend-row"><b>Комбо 6+</b><span>От <span data-unlock-score="jokerCombo"></span> очков. Джокер сливается с любым шаром. До трёх Джокеров за раунд.</span></div>
+              <div class="combo-legend-row"><b>Далее ⇄</b><span id="swap-help"></span></div>
+              <div class="combo-legend-row"><b>Бустеры</b><span>Для «+1 тир» и «Удалить» выбери шар на поле. «Встряска» и «Магнит» действуют сразу.</span></div>
             </div>
             <div class="settings-actions">
               <button id="btn-open-perks-from-settings" class="secondary-btn">⚡ Улучшения (Перки)</button>
@@ -508,7 +508,7 @@
               <button id="btn-qr-mode-toggle" class="small-btn mode-pill-btn">🎭 Показ</button>
               <button id="btn-open-lab" class="small-btn">⚙️ Physics Lab</button>
             </div>
-            <div id="settings-version" class="settings-version">Round Merge v1.0.14</div>
+            <div id="settings-version" class="settings-version">Round Merge v1.0.17</div>
           </div>
         </div>
       </div>
@@ -547,7 +547,7 @@
                 <li>Локально на вашем устройстве (<code>localStorage</code>) — рекорд, монеты, открытые карточки, улучшения и настройки звука.</li>
                 <li>В облаке игровой площадки (Яндекс Игры или Telegram CloudStorage), если игра запущена внутри неё — только обезличенный игровой прогресс.</li>
               </ul>
-              <p><b>Реклама и рейтинги:</b> показ рекламы и таблица лидеров полностью обслуживаются площадкой (Яндекс Игры) в соответствии с её правилами конфиденциальности.</p>
+              <p><b>Реклама и рейтинги:</b> показ рекламы и онлайн-рейтинг обслуживает платформа Яндекс Игры. В онлайн-рейтинг попадают рекорды авторизованных игроков. Если таблица недоступна или пока пуста, игра показывает локальный список вымышленных соперников.</p>
               <p><b>Удаление данных:</b> вы можете в любой момент очистить весь прогресс кнопкой «Сброс прогресса» в Настройках. Сброс прогресса очищает локальное и облачное сохранение; запись в таблице лидеров площадки хранится на стороне площадки.</p>
             </div>
             <button id="btn-privacy-ok" class="primary-btn">Понятно</button>

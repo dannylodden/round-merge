@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'round-merge-v';
-const CACHE_NAME = CACHE_PREFIX + '1.0.14';
+const CACHE_NAME = CACHE_PREFIX + '1.0.17';
 
 const PRECACHE_URLS = [
   './',
@@ -10,6 +10,8 @@ const PRECACHE_URLS = [
   './assets/home/arch-header-v4.webp',
   './assets/home/bg-crystals.webp',
   './assets/home/btn-play-emerald.webp',
+  './assets/home/btn-secondary-amber.webp',
+  './assets/home/btn-secondary-amethyst.webp',
   './assets/home/ico-cards.webp',
   './assets/home/ico-daily.webp',
   './assets/home/ico-goals.webp',
